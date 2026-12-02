@@ -110,6 +110,11 @@ jobs:
           path: functions/.cache/stories.json
           key: stories-cache-${{ github.run_id }}
 
+      - name: Prune old Hosting versions (Spark 10 GB storage)
+        if: ${{ !inputs.dry_run }}
+        working-directory: functions
+        run: node scripts/prune-hosting.mjs
+
       - name: Deploy Hosting
         if: ${{ !inputs.dry_run }}
         run: npx --yes firebase-tools@latest deploy --only hosting --project techdaily-prod --non-interactive --message "news run ${{ github.run_id }}"
